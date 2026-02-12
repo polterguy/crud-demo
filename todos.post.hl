@@ -1,0 +1,26 @@
+/*
+ * HTTP endpoint creating a single item in crud-demo database and its todos table.
+ * The endpoint has no authorization and returns the ID of the newly created record.
+ *
+ * The endpoint accepts the following arguments.
+ * - title
+ * - description
+ * - is_done
+ * - due_date
+ */
+.arguments
+   title:string
+   description:string
+   is_done:bool
+   due_date:date
+data.connect:crud-demo
+   add:x:@data.connect/*/data.create/*/values
+      get-nodes:x:@.arguments/*/title
+      get-nodes:x:@.arguments/*/description
+      get-nodes:x:@.arguments/*/is_done
+      get-nodes:x:@.arguments/*/due_date
+   data.create
+      table:todos
+      values
+   yield
+      id:x:@data.create

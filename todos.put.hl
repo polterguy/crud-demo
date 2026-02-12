@@ -1,0 +1,24 @@
+/*
+ * Updates a single todo item in the crud-demo database.
+ * Returns the number of rows affected.
+ */
+.arguments
+   id:long
+   title:string
+   description:string
+   is_done:bool
+   due_date:date
+data.connect:crud-demo
+   add:x:@data.connect/*/data.update/*/values
+      get-nodes:x:@.arguments/*/title
+      get-nodes:x:@.arguments/*/description
+      get-nodes:x:@.arguments/*/is_done
+      get-nodes:x:@.arguments/*/due_date
+   data.update
+      table:todos
+      values
+      where
+         and
+            id.eq:x:@.arguments/*/id
+   yield
+      affected:x:@data.update

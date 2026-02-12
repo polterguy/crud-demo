@@ -1,0 +1,26 @@
+/*
+ * Returns a list of todo items from the crud-demo database.
+ * No authorization is required.
+ * Accepts limit, offset, order, direction, title, and is_done as arguments.
+ */
+.arguments
+   limit:long
+   offset:long
+   order:string
+   direction:string
+   title.eq:string
+   is_done.eq:bool
+data.connect:crud-demo
+   add:x:./*/data.read
+      get-nodes:x:@.arguments/*/limit
+      get-nodes:x:@.arguments/*/offset
+      get-nodes:x:@.arguments/*/order
+      get-nodes:x:@.arguments/*/direction
+   add:x:./*/data.read/*/where/*/and
+      get-nodes:x:@.arguments/*/title.eq
+      get-nodes:x:@.arguments/*/is_done.eq
+   data.read
+      table:todos
+      where
+         and
+   return-nodes:x:@data.read/*

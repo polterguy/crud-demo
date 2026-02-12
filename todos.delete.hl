@@ -1,0 +1,18 @@
+/*
+ * HTTP endpoint deleting a single item from crud-demo database and its todos table.
+ * The endpoint has no authorization.
+ *
+ * The endpoint accepts the following arguments.
+ * - id
+ */
+.arguments
+   id:long
+validators.mandatory:x:@.arguments/*/id
+data.connect:[generic|crud-demo]
+   data.delete
+      table:todos
+      where
+         and
+            id.eq:x:@.arguments/*/id
+   return
+      result:success
